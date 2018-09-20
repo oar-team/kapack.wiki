@@ -10,13 +10,12 @@ $ git clone https://github.com/oar-team/kapack/
 The next step is to create a nix file that contains the dependencies, as usual.
 
 ```nix
-# Setup the analysis environment by typing:
 with import <kapack> {}; # Invoke kapack 
-mkShell {
+pkgs.mkShell {
   buildInputs = [
     (python.withPackages (ps: with ps; [
       execo # Execo is a kapack dependency
-      pkgs.pandas # Nixpgs dependency
+      pkgs.pythonPackages.pandas # Nixpgs dependency
     ]))
   ];
 }
