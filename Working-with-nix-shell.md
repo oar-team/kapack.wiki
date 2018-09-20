@@ -22,7 +22,7 @@ mkShell {
   ];
 }
 ```
-This file describe a shell containing a python environment, with pandas from nixpkgs and execo packaged in kapack.
+This file describe a shell containing a python environment, with pandas from nixpkgs and execo packaged in kapack. WARNING: As kapack uses a pinned version of nixpkgs, these two derivations will come from a different version of nixpkgs.
 To run this shell, we need to use nix-shell with the following parameter `-I kapack=/path/to/kapack`
 
 ```javascript
