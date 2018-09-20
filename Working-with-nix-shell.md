@@ -28,7 +28,7 @@ To run this shell, we need to use nix-shell with the following parameter `-I kap
 $ nix-shell -I kapack=/path/to/kapack
 ```
 
-Alternatively, the following shell file works without cloning kapack or specifying path:
+Alternatively, the following shell.nix file works without cloning kapack or specifying path:
 ```nix
 {
   kapack ? import
