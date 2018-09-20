@@ -27,3 +27,25 @@ To run this shell, we need to use nix-shell with the following parameter `-I kap
 ```javascript
 $ nix-shell -I kapack=/path/to/kapack
 ```
+
+Alternatively, the following shell file works without cloning kapack or specifying path:
+```nix
+{
+  kapack ? import
+    (builtins.fetchTarball {
+      url = "https://github.com/oar-team/kapack/archive/master.tar.gz";
+    }) {}
+}:
+kapack.pkgs.mkShell {
+  buildInputs = [
+    (kapack.python.withPackages (ps: [
+      kapack.execo # Execo is a kapack dependency
+      ps.pandas # Nixpgs dependency
+    ]))
+  ];
+}
+```
+usage:
+```shell
+nix-shell
+```
