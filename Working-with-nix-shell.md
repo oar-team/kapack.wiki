@@ -17,7 +17,7 @@ mkShell {
   buildInputs = [
     (python.withPackages (ps: with ps; [
       execo # Execo is a kapack dependency
-      pandas # Nixpksg dependency
+      pandas # Nixpgs dependency
     ]))
   ];
 }
